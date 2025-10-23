@@ -1,0 +1,26 @@
+{
+  "name": "heladeria-backend",
+  "version": "1.0.0",
+  "description": "Backend API para sistema de stock de heladería",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js",
+    "dev": "node server.js",
+    "test": "echo \"Error: no test specified\" && exit 1"
+  },
+  "keywords": [
+    "heladeria",
+    "backend",
+    "api",
+    "stock",
+    "nodemailer"
+  ],
+  "author": "",
+  "license": "ISC",
+  "dependencies": {
+    "cors": "^2.8.5",
+    "dotenv": "^17.2.3",
+    "express": "^5.1.0",
+    "nodemailer": "^7.0.9"
+  }
+}

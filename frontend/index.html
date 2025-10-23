@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>🍦 Stock Heladería - Sistema Semáforo</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>🍦 Sistema de Stock - Heladería</h1>
+            <p class="subtitle">Control de inventario con indicadores de semáforo</p>
+            <div class="server-status">
+                <span id="server-status" class="status-offline">🔴 Desconectado del servidor</span>
+            </div>
+        </header>
+
+        <div class="controls">
+            <button id="refresh-btn" class="btn btn-primary">🔄 Actualizar Stock</button>
+            <button id="add-flavor-btn" class="btn btn-success">➕ Agregar Sabor</button>
+        </div>
+
+        <div class="legend">
+            <h3>🚦 Leyenda del Semáforo:</h3>
+            <div class="legend-items">
+                <span class="legend-item green">🟢 Verde: Stock > 20 unidades</span>
+                <span class="legend-item yellow">🟡 Amarillo: Stock 6-20 unidades</span>
+                <span class="legend-item red">🔴 Rojo: Stock ≤ 5 unidades (Alerta por email)</span>
+            </div>
+        </div>
+
+        <div id="stock-container">
+            <div class="loading">⏳ Cargando stock...</div>
+        </div>
+
+        <div class="info">
+            <p id="last-update">Última actualización: --</p>
+        </div>
+    </div>
+
+    <!-- Modal para agregar sabor -->
+    <div id="add-flavor-modal" class="modal">
+        <div class="modal-content">
+            <span class="close">&times;</span>
+            <h2>➕ Agregar Nuevo Sabor</h2>
+            <form id="add-flavor-form">
+                <div class="form-group">
+                    <label for="flavor-name">Nombre del sabor:</label>
+                    <input type="text" id="flavor-name" name="flavor-name" required placeholder="ej: pistacho">
+                </div>
+                <div class="form-group">
+                    <label for="flavor-quantity">Cantidad inicial:</label>
+                    <input type="number" id="flavor-quantity" name="flavor-quantity" required min="0" placeholder="25">
+                </div>
+                <div class="form-group">
+                    <label for="flavor-yellow">Límite amarillo:</label>
+                    <input type="number" id="flavor-yellow" name="flavor-yellow" value="20" min="1">
+                </div>
+                <div class="form-group">
+                    <label for="flavor-red">Límite rojo:</label>
+                    <input type="number" id="flavor-red" name="flavor-red" value="5" min="1">
+                </div>
+                <div class="form-actions">
+                    <button type="submit" class="btn btn-success">Agregar</button>
+                    <button type="button" class="btn btn-secondary" id="cancel-add">Cancelar</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- Modal para editar stock -->
+    <div id="edit-stock-modal" class="modal">
+        <div class="modal-content">
+            <span class="close">&times;</span>
+            <h2 id="edit-title">📝 Editar Stock</h2>
+            <form id="edit-stock-form">
+                <div class="form-group">
+                    <label>Acción:</label>
+                    <div class="radio-group">
+                        <label><input type="radio" name="action" value="set" checked> Establecer cantidad</label>
+                        <label><input type="radio" name="action" value="add"> Agregar unidades</label>
+                        <label><input type="radio" name="action" value="subtract"> Restar unidades</label>
+                    </div>
+                </div>
+                <div class="form-group">
+                    <label for="edit-quantity">Cantidad:</label>
+                    <input type="number" id="edit-quantity" required min="0" placeholder="10">
+                </div>
+                <div class="form-actions">
+                    <button type="submit" class="btn btn-primary">Actualizar</button>
+                    <button type="button" class="btn btn-secondary" id="cancel-edit">Cancelar</button>
+                    <button type="button" class="btn btn-danger" id="delete-flavor">🗑️ Eliminar Sabor</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>

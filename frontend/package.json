@@ -1,0 +1,27 @@
+{
+  "name": "heladeria-frontend",
+  "version": "1.0.0",
+  "description": "Frontend para sistema de stock de heladería",
+  "main": "index.html",
+  "scripts": {
+    "start": "live-server --port=3000 --host=localhost --open=index.html",
+    "dev": "live-server --port=3000 --host=localhost --open=index.html",
+    "serve": "python -m http.server 3000",
+    "test": "echo \"Error: no test specified\" && exit 1"
+  },
+  "keywords": [
+    "heladeria",
+    "frontend",
+    "stock",
+    "semaforo"
+  ],
+  "author": "",
+  "license": "ISC",
+  "devDependencies": {
+    "live-server": "^1.2.2"
+  },
+  "dependencies": {
+    "concurrently": "^9.2.1",
+    "nodemailer": "^7.0.9"
+  }
+}
